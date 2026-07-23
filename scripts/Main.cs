@@ -23,6 +23,7 @@ public partial class Main : Node2D
 	[Signal] public delegate void LightChangedEventHandler(int newState);
 
 	[Export] public PackedScene CarScene;
+	[Export] public PackedScene MinigameScene;
 
 	// Duracion de cada fase, en segundos.
 	[Export] public float GreenTime = 10f;
@@ -40,6 +41,8 @@ public partial class Main : Node2D
 	private static readonly float[] Lanes = { 105f, 195f, 285f, 375f };
 
 	private float _phaseTimeLeft;
+	private Car _currentClient;
+	private Minigame _minigame;
 	private Node2D _cars;
 	private Timer _spawnTimer;
 	private ColorRect _lightBar;
@@ -134,8 +137,29 @@ public partial class Main : Node2D
 
 	private void OnPlayerAtWindow(Car car)
 	{
-		// Gancho para el Sprint 2: aqui ira la transicion a la pantalla
-		// del parabrisas (el minijuego de limpiar con el mouse).
-		GD.Print($"[Main] Transicion pendiente al minijuego. Carro en {car.Position}");
+		if (_minigame != null)
+			return; // ya hay una lavada en curso
+
+		_currentClient = car;
+		_minigame = MinigameScene.Instantiate<Minigame>();
+		_minigame.WashCompleted += OnWashCompleted;
+
+		// Congelar la calle completa (semaforo, carros, jugador); el minijuego
+		// tiene ProcessMode = WhenPaused, asi que el es el unico que sigue vivo.
+		GetTree().Paused = true;
+		AddChild(_minigame);
+	}
+
+	private void OnWashCompleted()
+	{
+		_minigame.QueueFree();
+		_minigame = null;
+		GetTree().Paused = false;
+
+		_currentClient?.FinishWash();
+		_currentClient = null;
+
+		// Gancho para el Sprint 3: aqui va el pago ("pedir pa la coca").
+		GD.Print("[Main] Lavada terminada. $$ pendiente para el Sprint 3.");
 	}
 }

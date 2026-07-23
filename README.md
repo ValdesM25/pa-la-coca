@@ -26,19 +26,21 @@ juntas dinero para mejores herramientas (o pa la coca).
 
 ```
 scenes/
-  Main.tscn    -> avenida, carriles, spawner de trafico, player
-  Player.tscn  -> CharacterBody2D (rectangulo amarillo con gorra)
-  Car.tscn     -> Area2D (circulo de color, dibujado por codigo)
+  Main.tscn     -> avenida, carriles, semaforo UI, spawner, player
+  Player.tscn   -> CharacterBody2D (rectangulo amarillo con gorra)
+  Car.tscn      -> Area2D (circulo de color, dibujado por codigo)
+  Minigame.tscn -> parabrisas en primera persona (overlay sobre la calle)
 scripts/
-  Main.cs      -> gestor de trafico (Timer + spawn en 4 carriles)
-  Player.cs    -> movimiento 4 direcciones con Input.GetVector
-  Car.cs       -> avanza, se detiene al azar, decide si quiere lavada
+  Main.cs       -> semaforo, spawn por fase y transicion al minijuego
+  Player.cs     -> movimiento 4 direcciones con Input.GetVector
+  Car.cs        -> obedece el semaforo, forma cola, decide si quiere lavada
+  Minigame.cs   -> tallar la mugre (Image dinamica) y % de limpieza
 ```
 
 ## Roadmap
 
 - [x] Sprint 1: calle top-down, trafico, deteccion de clientes
 - [x] Sprint 1.5: semaforo (rojo=chambear, verde=descansar), colas de trafico
-- [ ] Sprint 2: minijuego del parabrisas (raspar mugre con el mouse)
+- [x] Sprint 2: minijuego del parabrisas (raspar mugre con el mouse)
 - [ ] Sprint 3: economia ("pedir pa la coca", tienda de mejoras)
 - [ ] Trafico segun hora del dia, export web

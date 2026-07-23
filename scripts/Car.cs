@@ -113,6 +113,17 @@ public partial class Car : Area2D
 		DrawCircle(new Vector2(0f, -Radius * 0.25f), Radius * 0.5f, new Color(0.75f, 0.9f, 1f));
 	}
 
+	/// <summary>
+	/// El vidrio quedo limpio: ya no pide lavada y da un empujoncito para
+	/// avanzar; si el semaforo sigue en rojo, el solito vuelve a frenar.
+	/// </summary>
+	public void FinishWash()
+	{
+		WantsWash = false;
+		_washLabel.Visible = false;
+		_speed = Mathf.Max(_speed, 60f);
+	}
+
 	private void OnBodyEntered(Node2D body)
 	{
 		if (body is Player && _light == LightState.Rojo && IsStopped && WantsWash)
