@@ -1,4 +1,4 @@
-# Limpiaparabrisas del Periferico 🚦🧽
+# Pa' la Coca Simulator 🚦🧽
 
 ¿Que onda compa? Esta es la chamba: eres un morro lavavidrios en pleno
 Periferico, de esos que se avientan al alto con su jalador y su botella.
@@ -51,8 +51,8 @@ Descomprime donde quieras, no se instala.
 ### 3. Correrlo
 
 ```bash
-git clone https://github.com/ValdesM25/NOMBRE-DEL-REPO.git
-cd NOMBRE-DEL-REPO
+git clone https://github.com/ValdesM25/pa-la-coca.git
+cd pa-la-coca
 ```
 
 1. Abre el ejecutable de Godot .NET y en el Project Manager dale
