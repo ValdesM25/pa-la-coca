@@ -9,6 +9,10 @@ config/name="Limpiaparabrisas del Periferico"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 
+[autoload]
+
+GameManager="*res://scripts/GameManager.cs"
+
 [display]
 
 window/size/viewport_width=480

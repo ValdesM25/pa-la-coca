@@ -19,7 +19,9 @@ public partial class Player : CharacterBody2D
 	{
 		// GetVector ya normaliza: en diagonal no vas mas rapido.
 		Vector2 direction = Input.GetVector("move_left", "move_right", "move_up", "move_down");
-		Velocity = direction * MoveSpeed;
+		// La cocona del GameManager te pone las pilas.
+		float mult = GameManager.Instance?.MultiplicadorVelocidad ?? 1f;
+		Velocity = direction * MoveSpeed * mult;
 		MoveAndSlide();
 
 		// Que no se salga de la pantalla (los carros son Area2D, no lo bloquean).

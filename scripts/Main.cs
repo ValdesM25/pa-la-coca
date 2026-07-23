@@ -24,6 +24,7 @@ public partial class Main : Node2D
 
 	[Export] public PackedScene CarScene;
 	[Export] public PackedScene MinigameScene;
+	[Export] public PackedScene ShopUiScene;
 
 	// Duracion de cada fase, en segundos.
 	[Export] public float GreenTime = 10f;
@@ -43,6 +44,8 @@ public partial class Main : Node2D
 	private float _phaseTimeLeft;
 	private Car _currentClient;
 	private Minigame _minigame;
+	private ShopUI _shop;
+	private Label _moneyLabel;
 	private Node2D _cars;
 	private Timer _spawnTimer;
 	private ColorRect _lightBar;
@@ -54,6 +57,11 @@ public partial class Main : Node2D
 		_spawnTimer = GetNode<Timer>("SpawnTimer");
 		_lightBar = GetNode<ColorRect>("UI/LightBar");
 		_lightLabel = GetNode<Label>("UI/LightLabel");
+		_moneyLabel = GetNode<Label>("UI/MoneyLabel");
+
+		GetNode<ShopArea>("ShopArea").OpenShopRequested += OnOpenShopRequested;
+		GameManager.Instance.MoneyChanged += OnMoneyChanged;
+		OnMoneyChanged(GameManager.Instance.Dinero);
 
 		_spawnTimer.Timeout += SpawnCar;
 		_spawnTimer.Start();
@@ -156,10 +164,52 @@ public partial class Main : Node2D
 		_minigame = null;
 		GetTree().Paused = false;
 
+		// La paga: entre 15 y 30 varos.
+		int pago = 15 + (int)(GD.Randi() % 16);
+		GameManager.Instance.AddMoney(pago);
+		if (_currentClient != null)
+			SpawnFloatingText($"+${pago}", _currentClient.Position);
+
 		_currentClient?.FinishWash();
 		_currentClient = null;
+	}
 
-		// Gancho para el Sprint 3: aqui va el pago ("pedir pa la coca").
-		GD.Print("[Main] Lavada terminada. $$ pendiente para el Sprint 3.");
+	private void OnMoneyChanged(int dinero)
+	{
+		_moneyLabel.Text = $"$ {dinero}";
+	}
+
+	/// Letrerito que sube y se desvanece (la paga sobre el carro lavado).
+	private void SpawnFloatingText(string text, Vector2 pos)
+	{
+		var label = new Label { Text = text, Position = pos + new Vector2(-30f, -55f) };
+		label.AddThemeColorOverride("font_color", new Color(0.4f, 1f, 0.4f));
+		label.AddThemeColorOverride("font_outline_color", Colors.Black);
+		label.AddThemeConstantOverride("outline_size", 5);
+		label.AddThemeFontSizeOverride("font_size", 20);
+		AddChild(label);
+
+		var tween = CreateTween().SetParallel();
+		tween.TweenProperty(label, "position:y", label.Position.Y - 45f, 1.2f);
+		tween.TweenProperty(label, "modulate:a", 0f, 1.2f);
+		tween.Chain().TweenCallback(Callable.From(label.QueueFree));
+	}
+
+	private void OnOpenShopRequested()
+	{
+		if (_shop != null || _minigame != null)
+			return;
+
+		_shop = ShopUiScene.Instantiate<ShopUI>();
+		_shop.Closed += OnShopClosed;
+		GetTree().Paused = true;
+		AddChild(_shop);
+	}
+
+	private void OnShopClosed()
+	{
+		_shop.QueueFree();
+		_shop = null;
+		GetTree().Paused = false;
 	}
 }

@@ -22,7 +22,7 @@ public partial class Minigame : CanvasLayer
 	private const int MaskHeight = 230;
 
 	[Export] public float BrushRadius = 30f; // radio de la herramienta en pixeles de pantalla
-	[Export(PropertyHint.Range, "0,1")] public float WinPercent = 0.9f;
+	[Export(PropertyHint.Range, "0,1")] public float WinPercent = 0.95f;
 	[Export] public float CloseDelay = 1.2f; // para que se aprecie el ¡TERMINADO!
 	[Export(PropertyHint.Range, "0,1")] public float WetDarken = 0.62f; // cuanto se oscurece la mugre mojada
 
@@ -155,7 +155,11 @@ public partial class Minigame : CanvasLayer
 		Vector2 local = screenPos - _dirtRect.GlobalPosition;
 		Vector2 scale = new(MaskWidth / _dirtRect.Size.X, MaskHeight / _dirtRect.Size.Y);
 		Vector2 center = local * scale;
-		float radius = BrushRadius * scale.X;
+		// El jalador mejorado de la tiendita limpia mas ancho.
+		float brush = BrushRadius;
+		if (CurrentTool == Tool.Jalador && GameManager.Instance != null)
+			brush += GameManager.Instance.AumentoRadioLimpieza;
+		float radius = brush * scale.X;
 
 		int x0 = Mathf.Max(0, (int)(center.X - radius));
 		int x1 = Mathf.Min(MaskWidth - 1, (int)(center.X + radius));

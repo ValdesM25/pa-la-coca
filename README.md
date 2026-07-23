@@ -30,12 +30,17 @@ scenes/
   Player.tscn   -> CharacterBody2D (rectangulo amarillo con gorra)
   Car.tscn      -> Area2D (circulo de color, dibujado por codigo)
   Minigame.tscn -> parabrisas en primera persona (overlay sobre la calle)
+  ShopArea.tscn -> hielera en la banqueta (abre la tienda con Espacio)
+  ShopUI.tscn   -> menu modal de la tiendita (cocona y jalador pro)
 scripts/
   Main.cs       -> semaforo, spawn por fase y transicion al minijuego
   Player.cs     -> movimiento 4 direcciones con Input.GetVector
   Car.cs        -> obedece el semaforo, forma cola, decide si quiere lavada
   Minigame.cs   -> herramientas (botella moja, jalador limpia lo mojado),
                    Image dinamica y % de limpieza
+  GameManager.cs-> autoload: dinero y mejoras (senal MoneyChanged)
+  ShopArea.cs   -> detecta al player y pide abrir la tienda
+  ShopUI.cs     -> compras contra GameManager, saldo y feedback
 ```
 
 ## Roadmap
@@ -44,5 +49,5 @@ scripts/
 - [x] Sprint 1.5: semaforo (rojo=chambear, verde=descansar), colas de trafico
 - [x] Sprint 2: minijuego del parabrisas (raspar mugre con el mouse)
 - [x] Sprint 2.5: dos pasos (mojar con botella, limpiar con jalador), cursor de herramienta
-- [ ] Sprint 3: economia ("pedir pa la coca", tienda de mejoras)
+- [x] Sprint 3: economia (paga por lavada, HUD de dinero, tiendita con mejoras)
 - [ ] Trafico segun hora del dia, export web
