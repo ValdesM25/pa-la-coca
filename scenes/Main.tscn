@@ -37,6 +37,13 @@ offset_right = 332.0
 offset_bottom = 854.0
 color = Color(1, 1, 1, 0.25)
 
+[node name="LineaAlto" type="ColorRect" parent="."]
+offset_left = 60.0
+offset_top = 772.0
+offset_right = 420.0
+offset_bottom = 786.0
+color = Color(1, 1, 1, 0.18)
+
 [node name="LetreroPeriferico" type="Label" parent="."]
 offset_left = 140.0
 offset_top = 820.0
@@ -52,3 +59,21 @@ horizontal_alignment = 1
 
 [node name="Player" parent="." instance=ExtResource("3")]
 position = Vector2(30, 700)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="LightBar" type="ColorRect" parent="UI"]
+offset_right = 480.0
+offset_bottom = 44.0
+color = Color(0.15, 0.7, 0.3, 1)
+
+[node name="LightLabel" type="Label" parent="UI"]
+offset_top = 8.0
+offset_right = 480.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "VERDE"
+horizontal_alignment = 1

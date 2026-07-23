@@ -1,27 +1,115 @@
 using Godot;
 
 /// <summary>
-/// Gestor de trafico del Periferico. Con un Timer spawnea carros
-/// en 4 carriles y los deja avanzar hacia abajo.
+/// Estado del semaforo que marca el ritmo del juego:
+/// Verde = descanso/compras (los carros se van),
+/// Amarillo = transicion (van frenando),
+/// Rojo = ventana de trabajo (carros formados, a chambear).
+/// </summary>
+public enum LightState
+{
+	Verde,
+	Amarillo,
+	Rojo,
+}
+
+/// <summary>
+/// Gestor del Periferico: maquina de estados del semaforo,
+/// spawner de trafico por fase y UI del semaforo.
 /// </summary>
 public partial class Main : Node2D
 {
+	/// Aviso a los carros (y a quien le interese) de que cambio la luz.
+	[Signal] public delegate void LightChangedEventHandler(int newState);
+
 	[Export] public PackedScene CarScene;
-	[Export] public float SpawnInterval = 1.1f;
+
+	// Duracion de cada fase, en segundos.
+	[Export] public float GreenTime = 10f;
+	[Export] public float YellowTime = 3f;
+	[Export] public float RedTime = 15f;
+
+	// Ritmo de spawn por fase: en rojo se llena la pantalla, en verde casi nada.
+	[Export] public float SpawnIntervalRed = 0.6f;
+	[Export] public float SpawnIntervalYellow = 1.0f;
+	[Export] public float SpawnIntervalGreen = 2.5f;
+
+	public LightState Light { get; private set; } = LightState.Verde;
 
 	// Centros de los 4 carriles. La avenida ocupa de x=60 a x=420 (480 de ancho total).
 	private static readonly float[] Lanes = { 105f, 195f, 285f, 375f };
 
+	private float _phaseTimeLeft;
 	private Node2D _cars;
 	private Timer _spawnTimer;
+	private ColorRect _lightBar;
+	private Label _lightLabel;
 
 	public override void _Ready()
 	{
 		_cars = GetNode<Node2D>("Cars");
 		_spawnTimer = GetNode<Timer>("SpawnTimer");
-		_spawnTimer.WaitTime = SpawnInterval;
+		_lightBar = GetNode<ColorRect>("UI/LightBar");
+		_lightLabel = GetNode<Label>("UI/LightLabel");
+
 		_spawnTimer.Timeout += SpawnCar;
 		_spawnTimer.Start();
+		SetLight(LightState.Verde);
+	}
+
+	public override void _Process(double delta)
+	{
+		// El tiempo de fase se lleva aqui (y no en otro Timer) para poder
+		// mostrar la cuenta regresiva en la UI sin nodos extra.
+		_phaseTimeLeft -= (float)delta;
+		if (_phaseTimeLeft <= 0f)
+		{
+			SetLight(Light switch
+			{
+				LightState.Verde => LightState.Amarillo,
+				LightState.Amarillo => LightState.Rojo,
+				_ => LightState.Verde,
+			});
+		}
+		UpdateLightUi();
+	}
+
+	private void SetLight(LightState state)
+	{
+		Light = state;
+		_phaseTimeLeft = state switch
+		{
+			LightState.Verde => GreenTime,
+			LightState.Amarillo => YellowTime,
+			_ => RedTime,
+		};
+		_spawnTimer.WaitTime = state switch
+		{
+			LightState.Verde => SpawnIntervalGreen,
+			LightState.Amarillo => SpawnIntervalYellow,
+			_ => SpawnIntervalRed,
+		};
+		EmitSignal(SignalName.LightChanged, (int)state);
+	}
+
+	private void UpdateLightUi()
+	{
+		int seconds = Mathf.CeilToInt(_phaseTimeLeft);
+		switch (Light)
+		{
+			case LightState.Verde:
+				_lightBar.Color = new Color(0.15f, 0.7f, 0.3f);
+				_lightLabel.Text = $"VERDE - descansa o compra ({seconds}s)";
+				break;
+			case LightState.Amarillo:
+				_lightBar.Color = new Color(0.95f, 0.75f, 0.15f);
+				_lightLabel.Text = $"AMARILLO - ahi vienen... ({seconds}s)";
+				break;
+			default:
+				_lightBar.Color = new Color(0.8f, 0.15f, 0.15f);
+				_lightLabel.Text = $"ROJO - ¡a chambear! ({seconds}s)";
+				break;
+		}
 	}
 
 	private void SpawnCar()
@@ -29,8 +117,7 @@ public partial class Main : Node2D
 		int laneIndex = (int)(GD.Randi() % (uint)Lanes.Length);
 		float laneX = Lanes[laneIndex];
 
-		// Si en ese carril apenas va entrando otro carro, este tick no spawnea
-		// (evita que nazcan encimados).
+		// Si en ese carril apenas va entrando otro carro, este tick no spawnea.
 		foreach (Node child in _cars.GetChildren())
 		{
 			if (child is Car other && Mathf.IsEqualApprox(other.Position.X, laneX) && other.Position.Y < 60f)
@@ -39,7 +126,8 @@ public partial class Main : Node2D
 
 		var car = CarScene.Instantiate<Car>();
 		car.Position = new Vector2(laneX, -40f);
-		car.Speed = (float)GD.RandRange(160.0, 280.0);
+		car.ApplyLight(Light);              // nace sabiendo como esta la luz
+		LightChanged += car.OnLightChanged; // y se entera de los cambios
 		car.PlayerAtWindow += OnPlayerAtWindow;
 		_cars.AddChild(car);
 	}

@@ -38,6 +38,7 @@ scripts/
 ## Roadmap
 
 - [x] Sprint 1: calle top-down, trafico, deteccion de clientes
+- [x] Sprint 1.5: semaforo (rojo=chambear, verde=descansar), colas de trafico
 - [ ] Sprint 2: minijuego del parabrisas (raspar mugre con el mouse)
 - [ ] Sprint 3: economia ("pedir pa la coca", tienda de mejoras)
 - [ ] Trafico segun hora del dia, export web
