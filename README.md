@@ -34,7 +34,8 @@ scripts/
   Main.cs       -> semaforo, spawn por fase y transicion al minijuego
   Player.cs     -> movimiento 4 direcciones con Input.GetVector
   Car.cs        -> obedece el semaforo, forma cola, decide si quiere lavada
-  Minigame.cs   -> tallar la mugre (Image dinamica) y % de limpieza
+  Minigame.cs   -> herramientas (botella moja, jalador limpia lo mojado),
+                   Image dinamica y % de limpieza
 ```
 
 ## Roadmap
@@ -42,5 +43,6 @@ scripts/
 - [x] Sprint 1: calle top-down, trafico, deteccion de clientes
 - [x] Sprint 1.5: semaforo (rojo=chambear, verde=descansar), colas de trafico
 - [x] Sprint 2: minijuego del parabrisas (raspar mugre con el mouse)
+- [x] Sprint 2.5: dos pasos (mojar con botella, limpiar con jalador), cursor de herramienta
 - [ ] Sprint 3: economia ("pedir pa la coca", tienda de mejoras)
 - [ ] Trafico segun hora del dia, export web
