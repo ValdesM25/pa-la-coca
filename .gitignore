@@ -1,0 +1,10 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg
+
+# .NET
+.mono/
+bin/
+obj/
+mono_crash.*

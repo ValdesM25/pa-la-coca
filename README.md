@@ -1,0 +1,43 @@
+# Limpiaparabrisas del Periferico
+
+Juego 2D hipercasual para web, hecho en Godot 4 con C#. Eres un
+limpiaparabrisas en el Periferico: esquivas trafico, buscas carros
+detenidos que quieran una lavada, limpias el vidrio con el mouse y
+juntas dinero para mejores herramientas (o pa la coca).
+
+**Dummy art:** por ahora todo el visual son nodos nativos de Godot
+(ColorRect, circulos dibujados con `_Draw`). Nada de PNGs ni sprites.
+
+## Requisitos
+
+- **Godot 4.x version .NET** (la build normal NO corre C#). En Arch:
+  `godot-mono-bin` desde AUR, o descarga ".NET" de godotengine.org.
+- **SDK de .NET**: `sudo pacman -S dotnet-sdk`
+
+## Correr el juego
+
+1. Abre el proyecto con Godot .NET (`godot-mono --editor .` o desde el
+   Project Manager).
+2. La primera vez, Godot compila el C# solo. Dale Play (F5).
+3. Muevete con WASD o flechas. Los carros con letrero verde "LAVAR"
+   estan detenidos y quieren lavada: acercate y checa la consola.
+
+## Estructura
+
+```
+scenes/
+  Main.tscn    -> avenida, carriles, spawner de trafico, player
+  Player.tscn  -> CharacterBody2D (rectangulo amarillo con gorra)
+  Car.tscn     -> Area2D (circulo de color, dibujado por codigo)
+scripts/
+  Main.cs      -> gestor de trafico (Timer + spawn en 4 carriles)
+  Player.cs    -> movimiento 4 direcciones con Input.GetVector
+  Car.cs       -> avanza, se detiene al azar, decide si quiere lavada
+```
+
+## Roadmap
+
+- [x] Sprint 1: calle top-down, trafico, deteccion de clientes
+- [ ] Sprint 2: minijuego del parabrisas (raspar mugre con el mouse)
+- [ ] Sprint 3: economia ("pedir pa la coca", tienda de mejoras)
+- [ ] Trafico segun hora del dia, export web
