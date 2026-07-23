@@ -1,47 +1,81 @@
-# Limpiaparabrisas del Periferico
+# Limpiaparabrisas del Periferico 🚦🧽
 
-Juego 2D hipercasual para web, hecho en Godot 4 con C#. Eres un
-limpiaparabrisas en el Periferico: esquivas trafico, buscas carros
-detenidos que quieran una lavada, limpias el vidrio con el mouse y
-juntas dinero para mejores herramientas (o pa la coca).
+¿Que onda compa? Esta es la chamba: eres un morro lavavidrios en pleno
+Periferico, de esos que se avientan al alto con su jalador y su botella.
+Se pone el semaforo en rojo, se forma el trafico, y tu al tiro: checas
+quien si quiere lavada, le echas agüita a la mugre, le pasas el jalador
+con ganas, y a cobrar la feria. "¿No le da pa la coca, jefe?"
 
-**Dummy art:** por ahora todo el visual son nodos nativos de Godot
-(ColorRect, circulos dibujados con `_Draw`). Nada de PNGs ni sprites.
+Con los varos que juntes te compras tu cocona bien muerta de frio (pa
+andar mas aguila) o un jalador profesional que talla mas ancho. En verde
+descansas o vas a la hielera de la banqueta a gastarte la feria. Y otra
+vez al jale, no se raje.
 
-## Requisitos
+Todo el arte es "dummy art" a proposito: puros rectangulos y bolitas de
+colores hechos con nodos de Godot, ni un PNG. Primero que jale, luego
+que se vea bonito.
 
-- **Godot 4.x version .NET** (la build normal NO corre C#). En Arch:
-  `godot-mono-bin` desde AUR, o descarga ".NET" de godotengine.org.
-- **SDK de .NET**: `sudo pacman -S dotnet-sdk`
+## Como jugarlo
 
-## Correr el juego
+| Accion | Control |
+|---|---|
+| Moverte por la calle | WASD o flechas |
+| Abrir la tiendita (sobre la hielera azul) | Espacio o Enter |
+| Tallar en el minijuego | Clic izquierdo sostenido + arrastrar |
+| Cambiar herramienta | Clic en botella/jalador del tablero, o teclas 1 y 2 |
+| Cerrar la tienda | Boton o Esc |
 
-1. Abre el proyecto con Godot .NET (`godot-mono --editor .` o desde el
-   Project Manager).
-2. La primera vez, Godot compila el C# solo. Dale Play (F5).
-3. Muevete con WASD o flechas. Los carros con letrero verde "LAVAR"
-   estan detenidos y quieren lavada: acercate y checa la consola.
+El loop: espera el ROJO → acercate a un carro parado con letrero verde
+"LAVAR" → moja la mugre con la botella → tallale con el jalador → cobra
+→ gastate la feria en la tiendita.
 
-## Estructura
+## Instalacion (Linux y Windows)
+
+Necesitas dos cosas, las dos gratis:
+
+### 1. El SDK de .NET (8 o mas nuevo)
+
+- **Windows:** en una terminal: `winget install Microsoft.DotNet.SDK.8`
+  (o bajalo de https://dotnet.microsoft.com/download)
+- **Linux (Arch):** `sudo pacman -S dotnet-sdk`
+- **Linux (Ubuntu/Debian):** `sudo apt install dotnet-sdk-8.0`
+
+Verifica con `dotnet --version` (debe salir 8.x o mas).
+
+### 2. Godot 4 version .NET (¡OJO: la ".NET", no la normal!)
+
+La build estandar de Godot NO corre C#. En https://godotengine.org/download
+descarga la que dice **".NET"** para tu sistema (probado con Godot 4.7.1).
+Descomprime donde quieras, no se instala.
+
+### 3. Correrlo
+
+```bash
+git clone https://github.com/ValdesM25/NOMBRE-DEL-REPO.git
+cd NOMBRE-DEL-REPO
+```
+
+1. Abre el ejecutable de Godot .NET y en el Project Manager dale
+   "Import" → selecciona el `project.godot` de esta carpeta.
+2. La primera vez Godot importa recursos y compila el C# solito
+   (necesita internet un momento para bajar los paquetes NuGet).
+3. Dale Play (F5) y a darle.
+
+**¿No jala?** Casi siempre es una de dos: abriste el proyecto con el
+Godot normal en vez del .NET, o no tienes el SDK de dotnet (checa
+`dotnet --version`).
+
+## ¿Como esta armado el proyecto?
 
 ```
-scenes/
-  Main.tscn     -> avenida, carriles, semaforo UI, spawner, player
-  Player.tscn   -> CharacterBody2D (rectangulo amarillo con gorra)
-  Car.tscn      -> Area2D (circulo de color, dibujado por codigo)
-  Minigame.tscn -> parabrisas en primera persona (overlay sobre la calle)
-  ShopArea.tscn -> hielera en la banqueta (abre la tienda con Espacio)
-  ShopUI.tscn   -> menu modal de la tiendita (cocona y jalador pro)
-scripts/
-  Main.cs       -> semaforo, spawn por fase y transicion al minijuego
-  Player.cs     -> movimiento 4 direcciones con Input.GetVector
-  Car.cs        -> obedece el semaforo, forma cola, decide si quiere lavada
-  Minigame.cs   -> herramientas (botella moja, jalador limpia lo mojado),
-                   Image dinamica y % de limpieza
-  GameManager.cs-> autoload: dinero y mejoras (senal MoneyChanged)
-  ShopArea.cs   -> detecta al player y pide abrir la tienda
-  ShopUI.cs     -> compras contra GameManager, saldo y feedback
+scenes/   -> las escenas de Godot (que se ve). Tiene su propio README.
+scripts/  -> el codigo C# (que hace cada cosa). Tambien tiene README.
 ```
+
+Cada carpeta trae un README con el detalle de cada archivo, para que le
+puedas meter mano sin perderte. Casi todo lo tuneable (precios, tiempos
+del semaforo, velocidades, % de limpieza para ganar) esta en variables
+`[Export]`: las cambias desde el Inspector de Godot sin tocar codigo.
 
 ## Roadmap
 
@@ -50,4 +84,14 @@ scripts/
 - [x] Sprint 2: minijuego del parabrisas (raspar mugre con el mouse)
 - [x] Sprint 2.5: dos pasos (mojar con botella, limpiar con jalador), cursor de herramienta
 - [x] Sprint 3: economia (paga por lavada, HUD de dinero, tiendita con mejoras)
-- [ ] Trafico segun hora del dia, export web
+- [ ] Trafico segun hora del dia
+- [ ] Export web (pendiente verificar soporte C# web en Godot 4.7)
+- [ ] Arte de verdad (pixel art), sonidos, y lo que se les ocurra
+
+## ¿Quieres meterle cosas?
+
+Fierro. El codigo esta desacoplado con senales de Godot: `LightChanged`
+(semaforo), `PlayerAtWindow` (cliente listo), `WashCompleted` (lavada
+terminada), `MoneyChanged` (dinero). Engánchate a una senal y tu feature
+nuevo no rompe lo demas. Lee los READMEs de `scripts/` y `scenes/` y
+mandale PR.
