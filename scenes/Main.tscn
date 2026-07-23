@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/Car.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="3"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1")
+CarScene = ExtResource("2")
+
+[node name="Banqueta" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 854.0
+color = Color(0.42, 0.42, 0.4, 1)
+
+[node name="Avenida" type="ColorRect" parent="."]
+offset_left = 60.0
+offset_right = 420.0
+offset_bottom = 854.0
+color = Color(0.14, 0.14, 0.17, 1)
+
+[node name="LineaCarril1" type="ColorRect" parent="."]
+offset_left = 148.0
+offset_right = 152.0
+offset_bottom = 854.0
+color = Color(1, 1, 1, 0.25)
+
+[node name="LineaCarril2" type="ColorRect" parent="."]
+offset_left = 238.0
+offset_right = 242.0
+offset_bottom = 854.0
+color = Color(1, 1, 1, 0.25)
+
+[node name="LineaCarril3" type="ColorRect" parent="."]
+offset_left = 328.0
+offset_right = 332.0
+offset_bottom = 854.0
+color = Color(1, 1, 1, 0.25)
+
+[node name="LetreroPeriferico" type="Label" parent="."]
+offset_left = 140.0
+offset_top = 820.0
+offset_right = 340.0
+offset_bottom = 848.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.35)
+text = "P E R I F E R I C O"
+horizontal_alignment = 1
+
+[node name="Cars" type="Node2D" parent="."]
+
+[node name="SpawnTimer" type="Timer" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("3")]
+position = Vector2(30, 700)
